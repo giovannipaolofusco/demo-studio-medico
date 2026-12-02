@@ -1,4 +1,5 @@
 import { TESTI, ORARI } from './dati.mjs';
+import { assistente } from './assistente.mjs';
 
 export const S = TESTI.sito;
 export const tel = (lang) => (lang === 'en' ? S.telefono_ld : S.telefono);
@@ -34,6 +35,7 @@ export const ICONE = {
   megafono: '<path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/>',
   linee: '<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
   chiudi: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  messaggio: '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>',
   posta: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
   luogo: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   orologio: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
@@ -217,7 +219,10 @@ ${corpo}
 
 ${piede(lang)}
 
+${assistente(lang)}
+
 <script src="/assets/js/sito.js" defer></script>
+<script src="/assets/js/assistente.js" defer></script>
 </body>
 </html>
 `;

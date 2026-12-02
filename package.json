@@ -7,7 +7,7 @@
     "copia": "node scripts/copia.mjs",
     "html": "node scripts/minifica-html.mjs",
     "js": "node scripts/minifica-js.mjs",
-    "css": "postcss dist/assets/css/style.css --use cssnano --no-map -o dist/assets/css/style.css",
+    "css": "postcss dist/assets/css/*.css --use cssnano --no-map --replace",
     "img": "node scripts/immagini.mjs"
   },
   "devDependencies": {
