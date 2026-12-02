@@ -193,25 +193,32 @@ const PRIVACY = {
       <p>Giovanni Paolo Fusco, contattabile all'indirizzo <a href="mailto:giovanni@giovannipaolofusco.it">giovanni@giovannipaolofusco.it</a>. Non è stato designato un responsabile della protezione dei dati (DPO).</p>
 
       <h2>2. Quali dati vengono trattati</h2>
-      <p>Il sito non ha moduli, non chiede di registrarsi e non usa cookie. Gli unici dati personali trattati sono i <strong>dati di navigazione</strong>: indirizzo IP, data e ora della richiesta, pagina richiesta e tipo di browser. Li registra in automatico il fornitore di hosting, come accade per qualunque sito web.</p>
+      <p>Il sito non chiede di registrarsi e non usa cookie. I dati personali trattati sono due.</p>
+      <ul class="puntato">
+        <li><strong>Dati di navigazione</strong>: indirizzo IP, data e ora della richiesta, pagina richiesta e tipo di browser. Li registra in automatico il fornitore di hosting, come accade per qualunque sito web.</li>
+        <li><strong>Domande scritte all'assistente</strong>, solo se usate il campo libero del pulsante «Assistente»: il testo della domanda (al massimo 200 caratteri) e l'indirizzo IP da cui arriva. Non scrivete sintomi o altri dati di salute: il sito blocca prima dell'invio le domande che contengono parole sanitarie e risponde proponendo di essere richiamati.</li>
+      </ul>
+      <p>I cinque argomenti fissi dell'assistente e il modulo «Richiamami» non inviano nulla: il modulo è dimostrativo e i dati scritti non lasciano il browser.</p>
 
       <h2>3. Finalità e base giuridica</h2>
-      <p>I dati di navigazione servono a mostrare le pagine richieste e a proteggere il sito da abusi e attacchi informatici. La base giuridica è il legittimo interesse del titolare al funzionamento e alla sicurezza del sito (art. 6, par. 1, lett. f) del Regolamento (UE) 2016/679, di seguito «Regolamento»).</p>
+      <p>I dati di navigazione servono a mostrare le pagine richieste e a proteggere il sito da abusi e attacchi informatici. Il testo delle domande all'assistente serve solo a generare la risposta. L'indirizzo IP serve anche a limitare il numero di domande che arrivano dallo stesso indirizzo in un minuto, per evitare abusi. La base giuridica è il legittimo interesse del titolare al funzionamento e alla sicurezza del sito e a rispondere alle domande dei visitatori (art. 6, par. 1, lett. f) del Regolamento (UE) 2016/679, di seguito «Regolamento»).</p>
+      <p><strong>Risposte generate da un'intelligenza artificiale.</strong> Le risposte al campo libero sono scritte in automatico da un modello di intelligenza artificiale (Gemma 4 di Google, eseguito da Cloudflare Workers AI), istruito a usare solo le informazioni dello studio pubblicate su questo sito. Possono contenere errori: per orari, indirizzo e prenotazioni fanno fede le pagine del sito e il telefono dello studio. L'assistente non dà pareri medici. Il campo libero non è pensato per i minori di 14 anni: chi ha meno di 14 anni usa gli argomenti fissi o telefona allo studio (art. 4, comma 4, della legge 132/2025).</p>
 
       <h2>4. Destinatari</h2>
-      <p>I dati sono trattati da <strong>Cloudflare, Inc.</strong>, che ospita il sito, in qualità di responsabile del trattamento, sulla base del proprio accordo sul trattamento dei dati. Cloudflare può affidare parti del servizio ad altri responsabili del trattamento (sub-responsabili), elencati su <a href="https://www.cloudflare.com/gdpr/subprocessors/" rel="noopener noreferrer">cloudflare.com/gdpr/subprocessors</a>. I dati non vengono comunicati ad altri soggetti né diffusi.</p>
+      <p>I dati sono trattati da <strong>Cloudflare, Inc.</strong>, che ospita il sito ed esegue il modello dell'assistente (Workers AI), in qualità di responsabile del trattamento, sulla base del proprio accordo sul trattamento dei dati. Cloudflare può affidare parti del servizio ad altri responsabili del trattamento (sub-responsabili), elencati su <a href="https://www.cloudflare.com/gdpr/subprocessors/" rel="noopener noreferrer">cloudflare.com/gdpr/subprocessors</a>. I dati non vengono comunicati ad altri soggetti né diffusi.</p>
 
       <h2>5. Trasferimento fuori dall'Unione europea</h2>
       <p>Cloudflare ha sede negli Stati Uniti. Il trasferimento si basa sull'adesione di Cloudflare all'EU-U.S. Data Privacy Framework (decisione di esecuzione (UE) 2023/1795, decisione di adeguatezza ai sensi dell'art. 45 del Regolamento) e sulle clausole contrattuali tipo adottate dalla Commissione europea (decisione di esecuzione (UE) 2021/914), incluse nel suo accordo sul trattamento dei dati. Alcuni sub-responsabili di Cloudflare si trovano anch'essi fuori dall'Unione europea. Copia delle clausole contrattuali tipo è disponibile nell'accordo sul trattamento dei dati di Cloudflare, <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener noreferrer">cloudflare.com/cloudflare-customer-dpa</a>, oppure su richiesta al titolare.</p>
 
       <h2>6. Per quanto tempo</h2>
       <p>I dati di navigazione restano nei registri tecnici del fornitore di hosting per il tempo necessario alla sicurezza del servizio, secondo le sue politiche, descritte su <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">cloudflare.com/privacypolicy</a>. Il titolare non ne conserva copie.</p>
+      <p>Il testo delle domande all'assistente non viene salvato né registrato dal titolare: il sito non tiene archivi né registri delle domande e delle risposte. Cloudflare dichiara di non conservare il testo inviato a Workers AI dopo aver restituito la risposta e di non usarlo per addestrare modelli (<a href="https://developers.cloudflare.com/workers-ai/privacy/" rel="noopener noreferrer">developers.cloudflare.com/workers-ai/privacy</a>). Per il limite di domande l'indirizzo IP non viene salvato: resta nella memoria del servizio solo in forma di impronta cifrata (hash) e per non più di 60 secondi.</p>
 
       <h2>7. Cookie e memoria del browser</h2>
-      <p>Il sito non usa cookie. Usa la memoria di sessione del browser (<code>sessionStorage</code>, voce <code>apertura-vista</code>) solo per ricordare che l'animazione di apertura è già stata mostrata: è una memorizzazione tecnica che serve al funzionamento del sito come è stato progettato, non contiene dati personali e si cancella chiudendo la scheda. Per questo non richiede consenso (art. 122, comma 1, del d.lgs. 196/2003) e non serve alcun banner.</p>
+      <p>Il sito non usa cookie. Usa la memoria di sessione del browser (<code>sessionStorage</code>, voce <code>apertura-vista</code>) solo per ricordare che l'animazione di apertura è già stata mostrata: è una memorizzazione tecnica che serve al funzionamento del sito come è stato progettato, non contiene dati personali e si cancella chiudendo la scheda. Per questo non richiede consenso (art. 122, comma 1, del d.lgs. 196/2003) e non serve alcun banner. L'assistente non scrive nulla nella memoria del browser.</p>
 
       <h2>8. È obbligatorio fornire i dati?</h2>
-      <p>I dati di navigazione sono necessari per visitare il sito. Non viene chiesto nessun altro dato.</p>
+      <p>I dati di navigazione sono necessari per visitare il sito. Scrivere una domanda all'assistente è facoltativo: se non lo fate potete usare gli argomenti fissi o telefonare allo studio. Non viene chiesto nessun altro dato.</p>
 
       <h2>9. I vostri diritti</h2>
       <p>Potete chiedere al titolare l'accesso ai vostri dati, la rettifica, la cancellazione e la limitazione del trattamento (artt. 15–18 del Regolamento), scrivendo a <a href="mailto:giovanni@giovannipaolofusco.it">giovanni@giovannipaolofusco.it</a>. Poiché il titolare non conserva i dati di navigazione, le richieste che riguardano i registri del fornitore saranno gestite tramite Cloudflare.</p>
@@ -236,7 +243,7 @@ const PRIVACY = {
       <h2>15. Contatti</h2>
       <p>Per qualunque domanda su questa informativa o sui vostri dati: Giovanni Paolo Fusco, <a href="mailto:giovanni@giovannipaolofusco.it">giovanni@giovannipaolofusco.it</a>.</p>
 
-      <p class="aggiornamento">Ultimo aggiornamento: 09/11/2026</p>
+      <p class="aggiornamento">Ultimo aggiornamento: 02/12/2026</p>
     </div>`,
   en: `<div class="legale">
       <aside class="riquadro" aria-labelledby="t-reale">
@@ -248,25 +255,32 @@ const PRIVACY = {
       <p>Giovanni Paolo Fusco, who can be contacted at <a href="mailto:giovanni@giovannipaolofusco.it">giovanni@giovannipaolofusco.it</a>. No data protection officer (DPO) has been appointed.</p>
 
       <h2>2. What data is processed</h2>
-      <p>The website has no forms, does not ask you to register and does not use cookies. The only personal data processed is <strong>browsing data</strong>: IP address, date and time of the request, the page requested and the browser type. It is recorded automatically by the hosting provider, as is the case for any website.</p>
+      <p>The website does not ask you to register and does not use cookies. Two kinds of personal data are processed.</p>
+      <ul class="puntato">
+        <li><strong>Browsing data</strong>: IP address, date and time of the request, the page requested and the browser type. It is recorded automatically by the hosting provider, as is the case for any website.</li>
+        <li><strong>Questions typed into the assistant</strong>, only if you use the free-text field of the “Assistant” button: the text of the question (up to 200 characters) and the IP address it comes from. Do not write symptoms or any other health information: the website blocks questions containing health-related words before they are sent and offers a call back instead.</li>
+      </ul>
+      <p>The assistant's five fixed topics and the “Call me back” form send nothing: the form is a demo and what you type never leaves your browser.</p>
 
       <h2>3. Purposes and legal basis</h2>
-      <p>Browsing data is used to serve the pages you request and to protect the website from abuse and cyberattacks. The legal basis is the controller's legitimate interest in the operation and security of the website (Article 6(1)(f) of Regulation (EU) 2016/679, the “Regulation”).</p>
+      <p>Browsing data is used to serve the pages you request and to protect the website from abuse and cyberattacks. The text of questions to the assistant is used only to generate the answer. The IP address is also used to limit how many questions can come from the same address within a minute, to prevent abuse. The legal basis is the controller's legitimate interest in the operation and security of the website and in answering visitors' questions (Article 6(1)(f) of Regulation (EU) 2016/679, the “Regulation”).</p>
+      <p><strong>Answers generated by artificial intelligence.</strong> Answers to the free-text field are written automatically by an artificial intelligence model (Google's Gemma 4, run by Cloudflare Workers AI), instructed to use only the practice information published on this website. They may contain mistakes: for opening hours, address and bookings, the website pages and the practice's phone line prevail. The assistant does not give medical advice. The free-text field is not intended for children under 14: they should use the fixed topics or call the practice (Article 4(4) of Italian Law 132/2025).</p>
 
       <h2>4. Recipients</h2>
-      <p>The data is processed by <strong>Cloudflare, Inc.</strong>, which hosts the website, as a data processor under its data processing agreement. Cloudflare may entrust parts of the service to other processors (sub-processors), listed at <a href="https://www.cloudflare.com/gdpr/subprocessors/" rel="noopener noreferrer">cloudflare.com/gdpr/subprocessors</a>. The data is not disclosed to anyone else or made public.</p>
+      <p>The data is processed by <strong>Cloudflare, Inc.</strong>, which hosts the website and runs the assistant's model (Workers AI), as a data processor under its data processing agreement. Cloudflare may entrust parts of the service to other processors (sub-processors), listed at <a href="https://www.cloudflare.com/gdpr/subprocessors/" rel="noopener noreferrer">cloudflare.com/gdpr/subprocessors</a>. The data is not disclosed to anyone else or made public.</p>
 
       <h2>5. Transfers outside the European Union</h2>
       <p>Cloudflare is based in the United States. The transfer relies on Cloudflare's participation in the EU-U.S. Data Privacy Framework (Commission Implementing Decision (EU) 2023/1795, an adequacy decision under Article 45 of the Regulation) and on the standard contractual clauses adopted by the European Commission (Commission Implementing Decision (EU) 2021/914), which are part of its data processing agreement. Some of Cloudflare's sub-processors are also located outside the European Union. A copy of the standard contractual clauses is available in Cloudflare's data processing agreement, <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener noreferrer">cloudflare.com/cloudflare-customer-dpa</a>, or on request from the controller.</p>
 
       <h2>6. How long data is kept</h2>
       <p>Browsing data stays in the hosting provider's technical logs for as long as needed to keep the service secure, under the provider's own policies, described at <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">cloudflare.com/privacypolicy</a>. The controller does not keep copies.</p>
+      <p>The controller does not save or log the text of questions to the assistant: the website keeps no archive or log of questions and answers. Cloudflare states that it does not keep the text sent to Workers AI after returning the answer and does not use it to train models (<a href="https://developers.cloudflare.com/workers-ai/privacy/" rel="noopener noreferrer">developers.cloudflare.com/workers-ai/privacy</a>). For the question limit the IP address is not saved: it stays in the service's memory only as a cryptographic fingerprint (hash), for no more than 60 seconds.</p>
 
       <h2>7. Cookies and browser storage</h2>
-      <p>The website does not use cookies. It uses the browser's session storage (<code>sessionStorage</code>, key <code>apertura-vista</code>) only to remember that the opening animation has already been shown: this is technical storage needed for the website to work as designed, it contains no personal data and it is deleted when you close the tab. For this reason it does not require consent (Article 122(1) of Italian Legislative Decree 196/2003) and no banner is needed.</p>
+      <p>The website does not use cookies. It uses the browser's session storage (<code>sessionStorage</code>, key <code>apertura-vista</code>) only to remember that the opening animation has already been shown: this is technical storage needed for the website to work as designed, it contains no personal data and it is deleted when you close the tab. For this reason it does not require consent (Article 122(1) of Italian Legislative Decree 196/2003) and no banner is needed. The assistant stores nothing in the browser.</p>
 
       <h2>8. Do you have to provide your data?</h2>
-      <p>Browsing data is needed to visit the website. No other data is requested.</p>
+      <p>Browsing data is needed to visit the website. Typing a question into the assistant is optional: you can use the fixed topics or call the practice instead. No other data is requested.</p>
 
       <h2>9. Your rights</h2>
       <p>You can ask the controller for access to your data, rectification, erasure and restriction of processing (Articles 15–18 of the Regulation) by writing to <a href="mailto:giovanni@giovannipaolofusco.it">giovanni@giovannipaolofusco.it</a>. As the controller does not keep browsing data, requests concerning the provider's logs will be handled through Cloudflare.</p>
@@ -291,7 +305,7 @@ const PRIVACY = {
       <h2>15. Contact</h2>
       <p>For any question about this notice or your data: Giovanni Paolo Fusco, <a href="mailto:giovanni@giovannipaolofusco.it">giovanni@giovannipaolofusco.it</a>.</p>
 
-      <p class="aggiornamento">Last updated: 9 November 2026</p>
+      <p class="aggiornamento">Last updated: 2 December 2026</p>
     </div>`,
 };
 

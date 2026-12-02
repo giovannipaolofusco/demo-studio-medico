@@ -34,6 +34,14 @@
 .assistente__invia { justify-content: center; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .assistente__conferma { margin: 0; font-weight: 600; color: var(--accento); }
 .assistente__conferma:empty { display: none; }
+.assistente__chiedi { display: grid; gap: .25rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--linea); }
+.assistente__chiedi label { font-weight: 600; }
+.assistente__chiedi .assistente__aiuto { margin: 0 0 .25rem; }
+.assistente__riga { display: flex; flex-wrap: wrap; gap: .5rem; }
+.assistente__riga input { flex: 1 1 12rem; min-width: 0; min-height: 2.75rem; padding: .5rem .75rem; background: #fff; border: 1px solid var(--tenue); border-radius: .5rem; color: var(--inchiostro); font: inherit; font-size: 1rem; }
+.assistente__riga input:disabled { background: var(--fondo); }
+.assistente__scelta:disabled { opacity: .55; cursor: not-allowed; }
+.assistente__msg[aria-busy="true"] [data-testo] { color: var(--tenue); font-style: italic; }
 @media (min-width: 36em) {
   .assistente { left: auto; width: 24rem; max-height: min(38rem, calc(100dvh - 6rem)); }
 }

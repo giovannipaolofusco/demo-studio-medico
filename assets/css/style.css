@@ -256,6 +256,7 @@ a { color: inherit; }
 
 .assistente-apri { position: fixed; z-index: 30; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 3rem; min-height: 3rem; padding: .5rem .75rem; background: var(--accento); color: #fbf6fa; border: 0; border-radius: .5rem; box-shadow: var(--ombra); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s ease; }
 .assistente-apri:hover { background: var(--accento-scuro); }
+.assistente-apri[aria-busy="true"] { cursor: progress; opacity: .75; }
 .assistente-apri .ico { width: 1.4rem; height: 1.4rem; }
 .assistente-apri .ico--x, .assistente-apri[aria-expanded="true"] .ico--msg { display: none; }
 .assistente-apri[aria-expanded="true"] .ico--x { display: block; }

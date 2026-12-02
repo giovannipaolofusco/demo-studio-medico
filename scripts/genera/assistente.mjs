@@ -1,5 +1,6 @@
 import { TESTI, ORARI, ASSISTENTE } from './dati.mjs';
 import { S, esc, ico, tel, ora, orariBrevi, percorso } from './guscio.mjs';
+import { SANITARIO } from '../../lib/assistente-filtri.mjs';
 
 function fasce(lang) {
   const M = ASSISTENTE[lang].modulo;
@@ -78,10 +79,45 @@ export function pannello(lang) {
     <div class="assistente__scelte" role="group" aria-label="${esc(A.scelte)}">
 ${VOCI.map((v) => `      <button class="assistente__scelta" type="button" data-voce="${v}">${esc(A[v].domanda)}</button>`).join('\n')}
     </div>
+    <form class="assistente__chiedi" novalidate>
+      <label for="ar-domanda">${esc(A.chiedi.etichetta)}</label>
+      <p class="assistente__aiuto" id="ar-domanda-avviso">${esc(A.chiedi.avviso)}</p>
+      <p class="assistente__aiuto" id="ar-domanda-minori">${esc(A.chiedi.minori)}</p>
+      <div class="assistente__riga">
+        <input id="ar-domanda" name="domanda" type="text" maxlength="200" autocomplete="off" aria-describedby="ar-domanda-avviso ar-domanda-minori" required>
+        <button class="assistente__scelta assistente__invia-domanda" type="submit">${esc(A.chiedi.invia)}</button>
+      </div>
+    </form>
   </div>
 </section>
 <ol class="assistente__riserva">
 ${coppie}
+  <li class="assistente__msg assistente__msg--domanda" data-domanda="libera"><span class="assistente__chi">${esc(A.chi_domanda)} </span><span data-testo></span></li>
+  <li class="assistente__msg assistente__msg--risposta" data-risposta="libera"><span class="assistente__chi">${esc(A.chi_risposta)} </span><p data-testo></p><p class="assistente__azione"><button class="assistente__scelta" type="button" data-voce="richiamami">${esc(A.richiamami.domanda)}</button></p></li>
 </ol>`;
-  return JSON.stringify({ html: html.replace(/\n\s*/g, '') });
+  const C = A.chiedi;
+  return JSON.stringify({
+    html: html.replace(/\n\s*/g, ''),
+    filtro: SANITARIO,
+    testi: { attesa: C.attesa, richiamo: C.richiamo, non_disponibile: C.non_disponibile, limite: C.limite },
+  });
+}
+
+const senzaTag = (t) => t.replace(/<[^>]+>/g, '');
+
+export function dati(lang) {
+  const A = ASSISTENTE[lang];
+  const C = A.chiedi;
+  const voci = [
+    `${lang === 'it' ? 'Studio' : 'Practice'}: ${S.nome}, ${S.via}, ${S.cap} ${S.citta} (${S.provincia}).`,
+    `${lang === 'it' ? 'Telefono' : 'Phone'}: ${tel(lang)}.`,
+    `${lang === 'it' ? 'Orari' : 'Opening hours'}: ${orariBrevi(lang).map(senzaTag).join('; ')}. ${A.orari.coda}`,
+    `${lang === 'it' ? 'Specialità' : 'Specialties'}: ${TESTI.specialita.map((x) => `${x.nome[lang]} (${x.breve[lang]})`).join(' ')}`,
+    `${lang === 'it' ? 'Prenotazioni: solo per telefono, negli orari di apertura.' : 'Bookings: by phone only, during opening hours.'}`,
+    `${lang === 'it' ? 'Prima visita, cosa portare' : 'First visit, what to bring'}: ${C.porta_prompt}.`,
+  ];
+  return JSON.stringify({
+    sistema: `${C.prompt.replace('{nome}', S.nome)}\n\n${lang === 'it' ? 'Informazioni' : 'Information'}:\n${voci.join('\n')}`,
+    richiamo: C.richiamo,
+  });
 }
