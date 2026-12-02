@@ -7,6 +7,7 @@ const leggi = (nome) => JSON.parse(readFileSync(join(RADICE, 'contenuti', nome),
 export const TESTI = leggi('testi.json');
 export const ORARI = leggi('orari.json');
 export const AVVISI = leggi('avvisi.json');
+export const ASSISTENTE = leggi('assistente.json');
 
 const errori = [];
 const ORA = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -41,6 +42,14 @@ if (!Array.isArray(AVVISI.voci)) {
     if (typeof v.visibile !== 'boolean') errori.push(`avvisi.json: avviso ${i + 1} senza l'interruttore «visibile»`);
     if (vuoto(v.titolo?.it) || vuoto(v.testo?.it)) errori.push(`avvisi.json: avviso ${i + 1} senza titolo o testo in italiano`);
   });
+}
+
+for (const lang of ['it', 'en']) {
+  const A = ASSISTENTE[lang];
+  if (!A) { errori.push(`assistente.json: manca la lingua «${lang}»`); continue; }
+  for (const k of ['apri', 'chiudi', 'titolo', 'avviso', 'saluto']) if (vuoto(A[k])) errori.push(`assistente.json (${lang}): manca «${k}»`);
+  for (const k of ['orari', 'dove', 'servizi', 'prima', 'richiamami']) if (vuoto(A[k]?.domanda)) errori.push(`assistente.json (${lang}): manca la domanda «${k}»`);
+  if (!Array.isArray(A.modulo?.motivi) || A.modulo.motivi.length === 0) errori.push(`assistente.json (${lang}): mancano i motivi del modulo`);
 }
 
 if (errori.length) {

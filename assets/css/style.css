@@ -14,6 +14,7 @@
   --griglia: #efe6ec;
   --linea: #d8dce0;
   --scuro: #1d2126;
+  --errore: #a3221d;
   --ombra: 0 1px 2px rgba(95, 40, 82, .06), 0 8px 24px -12px rgba(95, 40, 82, .22);
   --morbido: cubic-bezier(.2, .7, .2, 1);
   --font-titoli: "Source Serif 4", Georgia, serif;
@@ -103,7 +104,7 @@ a { color: inherit; }
 .dichiarazione p { max-width: 62ch; margin: 0 0 1rem; color: var(--tenue); }
 .dichiarazione a { font-weight: 600; color: var(--accento); }
 
-.fondo-pagina { display: grid; gap: 1.5rem; padding: 2.5rem var(--lato); padding-bottom: max(2.5rem, env(safe-area-inset-bottom)); background: var(--scuro); color: #d3d7dc; font-size: .9375rem; }
+.fondo-pagina { display: grid; gap: 1.5rem; padding: 2.5rem var(--lato); padding-bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem); background: var(--scuro); color: #d3d7dc; font-size: .9375rem; }
 .fondo-pagina h2 { font-family: var(--font-testo); font-size: 1rem; color: #ffffff; margin-bottom: .5rem; }
 .fondo-pagina p { margin: 0 0 .35rem; }
 .fondo-pagina a { color: #ffffff; }
@@ -252,8 +253,22 @@ a { color: inherit; }
 }
 .specialita-riga h2 { transition: color .3s ease; }
 
+
+.assistente-apri { position: fixed; z-index: 30; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 3rem; min-height: 3rem; padding: .5rem .75rem; background: var(--accento); color: #fbf6fa; border: 0; border-radius: .5rem; box-shadow: var(--ombra); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s ease; }
+.assistente-apri:hover { background: var(--accento-scuro); }
+.assistente-apri .ico { width: 1.4rem; height: 1.4rem; }
+.assistente-apri .ico--x, .assistente-apri[aria-expanded="true"] .ico--msg { display: none; }
+.assistente-apri[aria-expanded="true"] .ico--x { display: block; }
+.assistente-apri__testo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (min-width: 48em) {
+  .assistente-apri__testo { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .assistente-apri { padding: .5rem 1rem; }
+}
+
 @media print {
-  .testata__menu, .js .testata__menu, .menu-senza-js .testata__menu, .testata__voci, .testata__tel, .nota-demo, .vai, .ecg, .pulsante, .indice-pagina { display: none; }
+  .testata__menu, .js .testata__menu, .menu-senza-js .testata__menu, .testata__voci, .testata__tel, .nota-demo, .vai, .ecg, .pulsante, .indice-pagina, .assistente-apri, .assistente { display: none; }
+  .fondo-pagina { padding-bottom: 2.5rem; }
   body { display: block; min-height: 0; }
   .testata { position: static; box-shadow: none; }
   body, .fondo-pagina, .intro, .testa-pagina, .fascia-orari { background: #fff; color: #000; }

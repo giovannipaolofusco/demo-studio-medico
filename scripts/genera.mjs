@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { TESTI } from './genera/dati.mjs';
+import { assistente, pannello, PANNELLO } from './genera/assistente.mjs';
 import { S, DOM, esc, pagina, file, assoluto, jsonLdClinica, jsonLdBriciole, percorso, testata, piede } from './genera/guscio.mjs';
 import * as corpi from './genera/corpi.mjs';
 
@@ -29,6 +30,8 @@ for (const lang of ['it', 'en']) {
     n++;
   }
 }
+
+for (const lang of ['it', 'en']) scrivi(PANNELLO(lang).slice(1), pannello(lang) + '\n');
 
 const E = TESTI.pagine.errore;
 scrivi('404.html', `<!doctype html>
@@ -60,7 +63,9 @@ ${testata('it', null)}
   </div>
 </main>
 ${piede('it')}
+${assistente('it')}
 <script src="/assets/js/sito.js" defer></script>
+<script src="/assets/js/assistente.js" defer></script>
 </body>
 </html>
 `);
