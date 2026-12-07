@@ -72,6 +72,8 @@ export async function onRequestPost({ request, env }) {
         messages: [{ role: 'system', content: sistema }, { role: 'user', content: testo }],
         max_completion_tokens: MAX_TOKEN,
         temperature: 0.2,
+        // Senza, il ragionamento del modello consuma tutti i token e la risposta arriva vuota (misurato il 07/12/2026).
+        chat_template_kwargs: { enable_thinking: false },
       }),
       scaduto,
     ]);
