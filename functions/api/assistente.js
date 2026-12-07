@@ -9,7 +9,8 @@ const MAX_PER_FINESTRA = 5;
 
 // Contatore in memoria dell'istanza: chiave = hash di IP + sale che non lascia mai la memoria.
 // Niente storage, niente log: si azzera quando l'istanza riparte.
-const SALE = crypto.randomUUID();
+// Il sale nasce alla prima richiesta: nello scope globale i Workers vietano i valori casuali.
+let SALE = null;
 const contatori = new Map();
 
 const HEADER = {
@@ -21,6 +22,7 @@ const HEADER = {
 const rispondi = (stato, corpo) => new Response(JSON.stringify(corpo), { status: stato, headers: HEADER });
 
 async function chiave(ip) {
+  if (!SALE) SALE = crypto.randomUUID();
   const dati = new TextEncoder().encode(`${SALE}|${ip}`);
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', dati));
   return Array.from(hash.slice(0, 12), (b) => b.toString(16).padStart(2, '0')).join('');
