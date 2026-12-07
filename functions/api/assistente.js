@@ -80,12 +80,6 @@ export async function onRequestPost({ request, env }) {
     const uscita = testoDalModello(r);
     // Il motivo dice solo quale regola ha deciso, mai il testo del modello.
     const motivo = !uscita ? 'vuota' : /RICHIAMO/.test(uscita) ? 'modello' : (contiene(uscita, USCITA) || CIFRA_VALUTA.test(uscita)) ? 'uscita' : '';
-    if (motivo === 'vuota') {
-      // Solo numeri e nomi di campo, mai testo: servono a capire se il ragionamento consuma i token.
-      const c = r && r.choices && r.choices[0];
-      const diagnosi = { fine: c && c.finish_reason, token: r && r.usage, campi: c && c.message ? Object.keys(c.message) : Object.keys(r || {}) };
-      return rispondi(200, { esito: 'richiamo', motivo, diagnosi });
-    }
     if (motivo) return rispondi(200, { esito: 'richiamo', motivo });
     return rispondi(200, { esito: 'ok', testo: uscita.slice(0, 600) });
   } catch {
