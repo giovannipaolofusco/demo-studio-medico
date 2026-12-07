@@ -59,7 +59,7 @@ export async function onRequestPost({ request, env }) {
 
   if (await sopraIlLimite(request.headers.get('CF-Connecting-IP'))) return rispondi(429, { esito: 'limite' });
 
-  if (contiene(testo, SANITARIO)) return rispondi(200, { esito: 'richiamo' });
+  if (contiene(testo, SANITARIO)) return rispondi(200, { esito: 'richiamo', motivo: 'ingresso' });
 
   try {
     const d = await env.ASSETS.fetch(new URL(`/assets/assistente/dati-${lingua}.json`, origine));
@@ -76,9 +76,9 @@ export async function onRequestPost({ request, env }) {
       scaduto,
     ]);
     const uscita = testoDalModello(r);
-    if (!uscita || /RICHIAMO/.test(uscita) || contiene(uscita, USCITA) || CIFRA_VALUTA.test(uscita)) {
-      return rispondi(200, { esito: 'richiamo' });
-    }
+    // Il motivo dice solo quale regola ha deciso, mai il testo del modello.
+    const motivo = !uscita ? 'vuota' : /RICHIAMO/.test(uscita) ? 'modello' : (contiene(uscita, USCITA) || CIFRA_VALUTA.test(uscita)) ? 'uscita' : '';
+    if (motivo) return rispondi(200, { esito: 'richiamo', motivo });
     return rispondi(200, { esito: 'ok', testo: uscita.slice(0, 600) });
   } catch {
     return rispondi(503, { esito: 'errore' });
