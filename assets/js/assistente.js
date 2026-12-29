@@ -153,7 +153,7 @@
     invia.disabled = true;
     scrivi(risposta, testi.attesa, true);
     var ferma = new AbortController();
-    var timer = setTimeout(function () { ferma.abort(); }, 10000);
+    var timer = setTimeout(function () { ferma.abort(); }, 18000);
     fetch('/api/assistente', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

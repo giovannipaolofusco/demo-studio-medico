@@ -3,7 +3,7 @@ import { SANITARIO, USCITA, CIFRA_VALUTA, contiene } from '../../lib/assistente-
 const MODELLO = '@cf/google/gemma-4-26b-a4b-it';
 const MAX_CARATTERI = 200;
 const MAX_TOKEN = 150;
-const ATTESA_MS = 8000;
+const ATTESA_MS = 15000;
 const FINESTRA_MS = 60000;
 const MAX_PER_FINESTRA = 5;
 
